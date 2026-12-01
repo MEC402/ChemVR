@@ -106,19 +106,13 @@ Place the glass stir rod in test tube #1. Then take the rod out and put it on th
 
 Is this a physical change or a chemical change? Pick one of the two buttons. If it is not right, think about whether a new substance was created and try again.
 
-## Task 17: NaOH #1: record the observation
-
-**Station:** 2 MIXING
-
-Select the sentence that matches what you see in test tube #1, then pick up the pen and write it in the lab notebook.
-
-## Task 18: H2SO4 #2: get the dropper
+## Task 17: H2SO4 #2: get the dropper
 
 **Station:** 2 MIXING
 
 Pick up the dropper from H2SO4.
 
-## Task 19: H2SO4 #2: add 4 drops
+## Task 18: H2SO4 #2: add 4 drops
 
 **Station:** 2 MIXING
 
@@ -126,79 +120,67 @@ Hold the dropper in the H2SO4 bottle and press F four times.
 
 Then insert the dropper into test tube #2 and press F to add drops, drop by drop. The system stops automatically after four drops.
 
-## Task 20: H2SO4 #2: stir
+## Task 19: H2SO4 #2: stir
 
 **Station:** 2 MIXING
 
 Place the glass stir rod in test tube #2. Then take the rod out and put it on the counter.
 
-## Task 21: H2SO4 #2: physical or chemical?
+## Task 20: H2SO4 #2: physical or chemical?
 
 **Station:** 2 MIXING
 
 Is this a physical change or a chemical change? Pick one of the two buttons. If it is not right, think about whether a new substance was created and try again.
 
-## Task 22: H2SO4 #2: record the observation
-
-**Station:** 2 MIXING
-
-Select the sentence that matches what you see in test tube #2, then pick up the pen and write it in the lab notebook.
-
-## Task 23: NaOH #2: get the dropper
+## Task 21: NaOH #2: get the dropper
 
 **Station:** 2 MIXING
 
 Pick up the dropper for NaOH
 
-## Task 24: NaOH #2: add 4 drops
+## Task 22: NaOH #2: add 4 drops
 
 **Station:** 2 MIXING
 
 Hold the dropper inside NaOH and use the F key to fill the dropper.  Then insert the dropper into Test Tube #2 and push the F key to add drops, drop by drop. The system stops automatically after four drops.
 
-## Task 25: NaOH #2: stir
+## Task 23: NaOH #2: stir
 
 **Station:** 2 MIXING
 
 Place the glass stir rod in test tube #2. Then take the rod out and put it on the counter.
 
-## Task 26: NaOH #2: physical or chemical?
+## Task 24: NaOH #2: physical or chemical?
 
 **Station:** 2 MIXING
 
 Is this a physical change or a chemical change? Pick one of the two buttons. If it is not right, think about whether a new substance was created and try again.
 
-## Task 27: NaOH #2: record the observation
-
-**Station:** 2 MIXING
-
-Select the sentence that matches what you see in test tube #2, then pick up the pen and write it in the lab notebook.
-
-## Task 28: Waste reminder
+## Task 25: Waste reminder
 
 **Station:** 3 HOOD
 
 WASTE REMINDER: Dispose of waste in the designated waste containers. Metal ion waste should NEVER be poured down the drain. You are not yet qualified to distinguish when acids and bases may be poured down the drain, so you should always dispose of acid and base waste in the designated containers.
 
-## Task 29: Empty the test tubes
+## Task 26: Empty the test tubes
 
 **Station:** 3 HOOD
 
 Take test tubes #1 and #2 to the fume hood and empty both into the chemical waste container.
 
-## Task 30: Test tubes to glass waste
+## Task 27: Test tubes to glass waste
 
 **Station:** 4 SINK
 
 Put both empty test tubes in the glass waste next to the sink on the side of the lab.
 
-## Task 31: Answer: what happened
+## Task 28: Answer: what happened
 
 **Station:** 2 MIXING
 
 Mixing chromate ions (CrO4 2-) with sodium hydroxide (NaOH) keeps the chromium in its yellow chromate form. Because NaOH is a base, it prevents the solution from becoming acidic, which stops yellow chromate from turning into orange dichromate (Cr2O7 2-). NaOH adds hydroxide ions (OH-), which remove free hydrogen ions (H+), so the equilibrium shifts toward chromate. No precipitate forms; the solution stays a clear yellow liquid.
 
-## Task 32: Safety and handling
+## Task 29: Safety and handling
 
 **Station:** 2 MIXING
 

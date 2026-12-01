@@ -8,8 +8,8 @@ Built on the existing task system ([TaskSystem.md](TaskSystem.md)): `Chemical_Ch
 
 | File | Change |
 |---|---|
-| `Resources/Tasks/Chemical_Change/Chemical_Change_Overview.cs` | `text[]` holds one popup per task (32) + the completion message. The wording follows the module document (the .docx in this folder, written up in [chemmodule_tasks.md](chemmodule_tasks.md)), which is the source of truth for the steps. New `webGLText[]`, chosen automatically on WebGL builds (`Application.platform`). New `ClickNext()` for a UI button. Serialized fields (`ccText`, `taskPreper`) unchanged, so both Chemical Change scenes keep their wiring. |
-| `Resources/Tasks/Chemical_Change/Chemical_Change_Task.asset` | `taskStepPrefabs` now lists the 32 task prefabs (was the 24 sugar / CrCl3 steps). Task id unchanged, so menus and `StartTasks` still work. |
+| `Resources/Tasks/Chemical_Change/Chemical_Change_Overview.cs` | `text[]` holds one popup per task (29) + the completion message. The wording follows the module document (the .docx in this folder, written up in [chemmodule_tasks.md](chemmodule_tasks.md)), which is the source of truth for the steps. New `webGLText[]`, chosen automatically on WebGL builds (`Application.platform`). New `ClickNext()` for a UI button. Serialized fields (`ccText`, `taskPreper`) unchanged, so both Chemical Change scenes keep their wiring. |
+| `Resources/Tasks/Chemical_Change/Chemical_Change_Task.asset` | `taskStepPrefabs` now lists the 29 task prefabs (was the 24 sugar / CrCl3 steps). Task id unchanged, so menus and `StartTasks` still work. |
 | `Resources/Tasks/Chemical_Change/Module3_ClickThroughStep.cs` | Generic placeholder `TaskStep`. Finishes on the **A button** (VR), the **N key** (WebGL skip), a UI Next button, or **B** (dev mode). |
 | `Resources/Tasks/Chemical_Change/Prefabs/M3_T01_...` to `M3_T33_...` | One placeholder prefab per task (replaces the 11 `M3_StepNN_...` prefabs). The gloves task was later merged into task 4, so task 4 uses the real `Put_On_Gear_CC` prefab and the old `M3_T05_...` prefab is unreferenced. From there on a prefab's `Tnn` is one higher than its task number (task 5 is `M3_T06_...`). |
 | `Scripts/Events/MiscellaneousEvents.cs` | New `OnClickThroughNext` / `ClickThroughNext()` event. |
@@ -24,19 +24,18 @@ The old sugar / CrCl3 step scripts and prefabs are still in the folder, unrefere
 
 | Tasks | What they are | Replace with |
 |---|---|---|
-| 1-3, 5, 28, 31-32 | Read-and-dismiss popups (background, safety, lab notes, waste reminder, answer, safety and handling). Shown in the large centered panel (see below). | Keep click-through, or a dismiss-popup step. |
+| 1-3, 5, 25, 28-29 | Read-and-dismiss popups (background, safety, lab notes, waste reminder, answer, safety and handling). Shown in the large centered panel (see below). | Keep click-through, or a dismiss-popup step. |
 | 4 | Put on goggles, gloves and lab coat (one task) | **Done:** `Put_On_Gear_CC` (miscEvents.onPutOnRightGlove/onPutOnLeftGlove + WearCoat/WearGoggles.IsWearing()). |
 | 6 | Set up the test tubes | **Done:** `Set_Up_Test_Tubes_CC` finishes when the `TubesInHolder` object is set down within 2.5 m of the `Station2_MIXING` anchor (prefab `M3_T07_SetUpTheTestTubes`). |
 | 9 | Collect equipment (rack, tubes, stir rod; three reagent bottles from the hood) | Copy Gather_More_Tools / Bring_To_Hood: interactableEvents.onPlayerGrabInteractable per item (WebGL: webGLEvents.OnObjectGrabbed). |
 | 7 | Estimate 1 mL: pour DI water into a test tube | **Done:** `Fill_Tube_With_Water_CC` (prefab `M3_T08_Estimate1ML`) finishes when a container named `Tube...` (Tube 1-3) receives chemistryEvents.onPourIn and holds >= 1 water. |
 | 8 | Label tubes #1 and #2 | Pipette fill event; Sharpie auto-label on contact (not built yet). |
 | 10-12 | Measure 1 mL of chromate and pour into each tube | chemistryEvents.onPourIn / onPourOut with a 1 mL auto-stop (PourActivator). |
-| 13, 18, 23 | Get a reagent bottle and its dropper | Grab / release events. |
-| 14, 19, 24 | Add 4 drops to the tube | chemistryEvents.onPipetteDispense counted to 4 drops (auto-stop). |
-| 15, 20, 25 | Stir 5 s, rod back on the counter | Copy Stir_NaOH: miscEvents.OnStirBeaker accumulated to 5 s. |
-| 16, 21, 26 | Physical or chemical question | Two-choice quiz on the large info panel (`quizSteps` in Chemical_Change_Overview.cs). Correct answers are placeholders (all "Chemical change"), still to confirm. |
-| 17, 22, 27 | Choose the observation and write it in the notebook | Notebook statement picker + Pencil_To_Paper pattern. |
-| 29-30 | Empty both tubes into chemical waste; tubes to glass waste | chemistryEvents.onFluidDispose + GlassDisposal. |
+| 13, 17, 21 | Get a reagent bottle and its dropper | Grab / release events. |
+| 14, 18, 22 | Add 4 drops to the tube | chemistryEvents.onPipetteDispense counted to 4 drops (auto-stop). |
+| 15, 19, 23 | Stir 5 s, rod back on the counter | Copy Stir_NaOH: miscEvents.OnStirBeaker accumulated to 5 s. |
+| 16, 20, 24 | Physical or chemical question | Two-choice quiz on the large info panel (`quizSteps` in Chemical_Change_Overview.cs). Correct answers are placeholders (all "Chemical change"), still to confirm. |
+| 26-27 | Empty both tubes into chemical waste; tubes to glass waste | chemistryEvents.onFluidDispose + GlassDisposal. |
 
 The full numbered list, with each task's station and instruction, is in [chemmodule_tasks.md](chemmodule_tasks.md).
 
@@ -47,11 +46,11 @@ The full numbered list, with each task's station and instruction, is in [chemmod
 - **Read-only tasks:** a green **Next (N)** (WebGL / keyboard-and-mouse scenes) or **Next (A)** (VR) button on the large panel. Click it with the mouse, or use the key.
 - **Dev:** **B**, only when dev-ops mode is on.
 
-The popup shows `Task n of 32`, the station, and the single instruction for that task. There is no on-screen "placeholder" or "press X to continue" line any more.
+The popup shows `Task n of 29`, the station, and the single instruction for that task. There is no on-screen "placeholder" or "press X to continue" line any more.
 
 ### Read-only tasks: the large panel
 
-Tasks 1-3, 5, 28 and 31-32 (the 0-based indices in `infoSteps` in `Chemical_Change_Overview.cs`; update it by hand if tasks are added, removed or reordered) show in a large 16:9 panel in the centre of the view instead of the small corner popup. The panel is built in code at runtime (no scene or prefab edits): a screen overlay on WebGL (`panelWidthFraction` of the screen width, default 0.8), a world-space panel `vrPanelDistance` in front of the camera in VR. While it is up on WebGL, the cursor is freed and look/move are frozen so the Next button can be clicked, then re-locked. The Y / Z toggle hides it like the corner popup. When a real task (task 4 on) starts, the corner popup returns at its authored size and position.
+Tasks 1-3, 5, 25 and 28-29 (the 0-based indices in `infoSteps` in `Chemical_Change_Overview.cs`; update it by hand if tasks are added, removed or reordered) show in a large 16:9 panel in the centre of the view instead of the small corner popup. The panel is built in code at runtime (no scene or prefab edits): a screen overlay on WebGL (`panelWidthFraction` of the screen width, default 0.8), a world-space panel `vrPanelDistance` in front of the camera in VR. While it is up on WebGL, the cursor is freed and look/move are frozen so the Next button can be clicked, then re-locked. The Y / Z toggle hides it like the corner popup. When a real task (task 4 on) starts, the corner popup returns at its authored size and position.
 
 ## Building for WebGL
 

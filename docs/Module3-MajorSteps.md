@@ -21,7 +21,7 @@ Reaction #1 of Lab Exercise #3, "The Law of Mass Action: Le Chatelier's Principl
    2. [Measure 1 mL of 0.1 M potassium chromate](#step-2-measure-1-ml-of-01-m-potassium-chromate) — into test tubes #1 and #2 (auto-stop at 1 mL)
    3. [Drop-wise addition of 1 M NaOH to test tube #1](#step-3-drop-wise-addition-of-reagents) — 4 drops, auto-stop
    4. [Stir the solution](#step-4-stir-the-solution) — stir rod, auto-stir or circular motion
-   5. [Record observations](#step-5-record-your-observations) — classify physical vs. chemical change; lab notebook with pre-written observation statements
+   5. [Record observations](#step-5-record-your-observations) — classify physical vs. chemical change
    6. [Add 3 M H₂SO₄ to test tube #2](#step-6-add-3-m-sulfuric-acid-to-test-tube-2) — repeat steps 3–5
    7. [Add 1 M NaOH to test tube #2](#step-7-add-1-m-sodium-hydroxide-to-test-tube-2) — repeat steps 3–5
 
@@ -52,7 +52,7 @@ Pick up the 1 M NaOH bottle and its dropper, hold the dropper over test tube #1,
 Stir test tube #1 with the glass rod (circular hand motion, or hold a button for auto-stir) for at least 5 seconds.
 
 ### Step 5: Record your observations
-Pick a physical vs. chemical change answer (retry until correct), then record the observation in the lab notebook by selecting pre-written statements.
+Pick a physical vs. chemical change answer (retry until correct). There is no separate task for writing the observation in the notebook.
 
 ### Step 6: Add 3 M sulfuric acid to test tube #2
 Same procedure as steps 3–5 with 3 M H₂SO₄.

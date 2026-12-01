@@ -2,7 +2,7 @@
 
 **Source of truth:** `docs/VR Chemistry Module 3 - Physical and Chemical Changes UPDATED.docx` (updated 10 Aug 2026 with the USC lab coordinator). The player is walked through the exercise **one task at a time**: each task is a single goal, and a page of the document that lists several separate things becomes several tasks, not one panel. Closely linked small actions (pick up the bottle and its dropper, put the bottle down) stay together as one task so the player is not stepping through every grab.
 
-There are **32 tasks**. Each is one popup in `Chemical_Change_Overview.cs` (`text[]` / `webGLText[]`) and one prefab `M3_Tnn_<name>` in `Resources/Tasks/Chemical_Change/Prefabs/`, listed in order in `Chemical_Change_Task.asset`. Until a task has its working piece it is a click-through placeholder (**A** in VR, **N** in WebGL, or the Next button on the read-only panel). Task 4 (PPE) is already a real step (`Put_On_Gear_CC`).
+There are **29 tasks**. Each is one popup in `Chemical_Change_Overview.cs` (`text[]` / `webGLText[]`) and one prefab `M3_Tnn_<name>` in `Resources/Tasks/Chemical_Change/Prefabs/`, listed in order in `Chemical_Change_Task.asset`. Until a task has its working piece it is a click-through placeholder (**A** in VR, **N** in WebGL, or the Next button on the read-only panel). Task 4 (PPE) is already a real step (`Put_On_Gear_CC`).
 
 **Editing the instructions:** this file is where the popup text lives. Change the wording of any numbered task line below (keep the format `N. **Title** (station X): instruction`), then run `python3 tools/sync_task_text.py` from the repo root. It rewrites `text[]` and `webGLText[]` in `Chemical_Change_Overview.cs` from this file and warns if the task count no longer matches the prefabs in `Chemical_Change_Task.asset`. Adding or removing a task also needs a prefab added or removed there (see "Keeping things in sync" at the end).
 
@@ -45,40 +45,37 @@ The module mimics Reaction #1 of Lab Exercise #3, "The Law of Mass Action: Le Ch
 11. **Pour into test tube #1** (station 2 MIXING): Pour the yellow potassium chromate from the cylinder into test tube #1.
 12. **Repeat for test tube #2** (station 2 MIXING): Measure another 1 mL of potassium chromate in the cylinder and pour it into test tube #2.
 
-## Steps 3-5: Add 1 M sodium hydroxide to test tube #1, stir, record
+## Steps 3-5: Add 1 M sodium hydroxide to test tube #1, stir
 
 13. **NaOH #1: get the bottle and dropper** (station 2 MIXING): Open the reagent bottle that says 1 M sodium hydroxide: pick it up in one hand and its dropper in the other, then put the bottle down.
 14. **NaOH #1: add 4 drops** (station 2 MIXING): Hold the dropper over test tube #1 and push the button to add drops, drop by drop. The system stops automatically after four drops.
 15. **NaOH #1: stir** (station 2 MIXING): Place the glass stir rod in test tube #1 and stir for at least 5 seconds (move the rod in a circle, or hold the button for automatic stirring). Then take the rod out and put it on the counter.
 16. **NaOH #1: physical or chemical?** (station 2 MIXING): Is this a physical change or a chemical change? Pick one of the two buttons. If it is not right, think about whether a new substance was created and try again.
-17. **NaOH #1: record the observation** (station 2 MIXING): Select the sentence that matches what you see in test tube #1, then pick up the pen and write it in the lab notebook.
 
 ## Step 6: Add 3 M sulfuric acid to test tube #2 (the document says to repeat steps 3-5)
 
-18. **H2SO4 #2: get the bottle and dropper** (station 2 MIXING): Open the reagent bottle that says 3 M sulfuric acid: pick it up in one hand and its dropper in the other, then put the bottle down.
-19. **H2SO4 #2: add 4 drops** (station 2 MIXING): Hold the dropper over test tube #2 and push the button to add drops, drop by drop. The system stops automatically after four drops.
-20. **H2SO4 #2: stir** (station 2 MIXING): Place the glass stir rod in test tube #2 and stir for at least 5 seconds (move the rod in a circle, or hold the button for automatic stirring). Then take the rod out and put it on the counter.
-21. **H2SO4 #2: physical or chemical?** (station 2 MIXING): Is this a physical change or a chemical change? Pick one of the two buttons. If it is not right, think about whether a new substance was created and try again.
-22. **H2SO4 #2: record the observation** (station 2 MIXING): Select the sentence that matches what you see in test tube #2, then pick up the pen and write it in the lab notebook.
+17. **H2SO4 #2: get the bottle and dropper** (station 2 MIXING): Open the reagent bottle that says 3 M sulfuric acid: pick it up in one hand and its dropper in the other, then put the bottle down.
+18. **H2SO4 #2: add 4 drops** (station 2 MIXING): Hold the dropper over test tube #2 and push the button to add drops, drop by drop. The system stops automatically after four drops.
+19. **H2SO4 #2: stir** (station 2 MIXING): Place the glass stir rod in test tube #2 and stir for at least 5 seconds (move the rod in a circle, or hold the button for automatic stirring). Then take the rod out and put it on the counter.
+20. **H2SO4 #2: physical or chemical?** (station 2 MIXING): Is this a physical change or a chemical change? Pick one of the two buttons. If it is not right, think about whether a new substance was created and try again.
 
 ## Step 7: Add 1 M sodium hydroxide to test tube #2 (the document says to repeat steps 3-5)
 
-23. **NaOH #2: get the bottle and dropper** (station 2 MIXING): Open the reagent bottle that says 1 M sodium hydroxide: pick it up in one hand and its dropper in the other, then put the bottle down.
-24. **NaOH #2: add 4 drops** (station 2 MIXING): Hold the dropper over test tube #2 and push the button to add drops, drop by drop. The system stops automatically after four drops.
-25. **NaOH #2: stir** (station 2 MIXING): Place the glass stir rod in test tube #2 and stir for at least 5 seconds (move the rod in a circle, or hold the button for automatic stirring). Then take the rod out and put it on the counter.
-26. **NaOH #2: physical or chemical?** (station 2 MIXING): Is this a physical change or a chemical change? Pick one of the two buttons. If it is not right, think about whether a new substance was created and try again.
-27. **NaOH #2: record the observation** (station 2 MIXING): Select the sentence that matches what you see in test tube #2, then pick up the pen and write it in the lab notebook.
+21. **NaOH #2: get the bottle and dropper** (station 2 MIXING): Open the reagent bottle that says 1 M sodium hydroxide: pick it up in one hand and its dropper in the other, then put the bottle down.
+22. **NaOH #2: add 4 drops** (station 2 MIXING): Hold the dropper over test tube #2 and push the button to add drops, drop by drop. The system stops automatically after four drops.
+23. **NaOH #2: stir** (station 2 MIXING): Place the glass stir rod in test tube #2 and stir for at least 5 seconds (move the rod in a circle, or hold the button for automatic stirring). Then take the rod out and put it on the counter.
+24. **NaOH #2: physical or chemical?** (station 2 MIXING): Is this a physical change or a chemical change? Pick one of the two buttons. If it is not right, think about whether a new substance was created and try again.
 
 ## Waste disposal
 
-28. **Waste reminder** (station 3 HOOD): WASTE REMINDER: Dispose of waste in the designated waste containers. Metal ion waste should NEVER be poured down the drain. You are not yet qualified to distinguish when acids and bases may be poured down the drain, so you should always dispose of acid and base waste in the designated containers.
-29. **Empty the test tubes** (station 3 HOOD): Take test tubes #1 and #2 to the fume hood and empty both into the chemical waste container.
-30. **Test tubes to glass waste** (station 4 SINK): Put both empty test tubes in the glass waste.
+25. **Waste reminder** (station 3 HOOD): WASTE REMINDER: Dispose of waste in the designated waste containers. Metal ion waste should NEVER be poured down the drain. You are not yet qualified to distinguish when acids and bases may be poured down the drain, so you should always dispose of acid and base waste in the designated containers.
+26. **Empty the test tubes** (station 3 HOOD): Take test tubes #1 and #2 to the fume hood and empty both into the chemical waste container.
+27. **Test tubes to glass waste** (station 4 SINK): Put both empty test tubes in the glass waste.
 
 ## Answer
 
-31. **Answer: what happened** (station 2 MIXING): Mixing chromate ions (CrO4 2-) with sodium hydroxide (NaOH) keeps the chromium in its yellow chromate form. Because NaOH is a base, it prevents the solution from becoming acidic, which stops yellow chromate from turning into orange dichromate (Cr2O7 2-). NaOH adds hydroxide ions (OH-), which remove free hydrogen ions (H+), so the equilibrium shifts toward chromate. No precipitate forms; the solution stays a clear yellow liquid.
-32. **Safety and handling** (station 2 MIXING): Sodium hydroxide is a strong alkali and causes severe skin burns. Chromate compounds contain hexavalent chromium, which is toxic and harmful to the environment. Always wear gloves and eye protection.
+28. **Answer: what happened** (station 2 MIXING): Mixing chromate ions (CrO4 2-) with sodium hydroxide (NaOH) keeps the chromium in its yellow chromate form. Because NaOH is a base, it prevents the solution from becoming acidic, which stops yellow chromate from turning into orange dichromate (Cr2O7 2-). NaOH adds hydroxide ions (OH-), which remove free hydrogen ions (H+), so the equilibrium shifts toward chromate. No precipitate forms; the solution stays a clear yellow liquid.
+29. **Safety and handling** (station 2 MIXING): Sodium hydroxide is a strong alkali and causes severe skin burns. Chromate compounds contain hexavalent chromium, which is toxic and harmful to the environment. Always wear gloves and eye protection.
 
 ---
 
@@ -90,11 +87,11 @@ The module mimics Reaction #1 of Lab Exercise #3, "The Law of Mass Action: Le Ch
 | Step 0: Safety first - put on PPE | 3-5 |
 | Step 1: Gather equipment | 6-9 |
 | Step 2: Measure 1 mL of 0.1 M potassium chromate | 10-12 |
-| Steps 3-5: Add 1 M sodium hydroxide to test tube #1, stir, record | 13-17 |
-| Step 6: Add 3 M sulfuric acid to test tube #2 (the document says to repeat steps 3-5) | 18-22 |
-| Step 7: Add 1 M sodium hydroxide to test tube #2 (the document says to repeat steps 3-5) | 23-27 |
-| Waste disposal | 28-30 |
-| Answer | 31-32 |
+| Steps 3-5: Add 1 M sodium hydroxide to test tube #1, stir | 13-16 |
+| Step 6: Add 3 M sulfuric acid to test tube #2 (the document says to repeat steps 3-5) | 17-20 |
+| Step 7: Add 1 M sodium hydroxide to test tube #2 (the document says to repeat steps 3-5) | 21-24 |
+| Waste disposal | 25-27 |
+| Answer | 28-29 |
 
 ## Where the document is unclear or inconsistent (needs a decision)
 1. **Stir rod location (task 6):** the document says it is "inside your lab drawer, below the bench". The scene has no drawer; the stir rod sits on the TUBE bench (station 5).
@@ -102,7 +99,7 @@ The module mimics Reaction #1 of Lab Exercise #3, "The Law of Mass Action: Le Ch
 3. **Stirring (tasks 15, 20, 25):** the success criterion is 5 seconds of stirring, but the feedback and hint say "after stirring 2 times" and "two stirs". The text also mentions a beaker and "sugar fully dissolved", left over from the earlier sugar module. The tasks use 5 seconds.
 4. **Physical or chemical question (tasks 16, 21, 26):** the document's question text still says "You dissolved sugar in water. The solution is clear and transparent", with Physical Change as the correct answer. That is the sugar module's wording; the correct answer for each tube is not defined ("TBD"). The tasks use a neutral question.
 5. **Observation statements (tasks 17, 22, 27):** the document says the student picks from several pre-written sentences, but does not supply them. The note "this is a classic pH change reaction. Upon base, the solution should change color" conflicts with the Answer section, where NaOH keeps the solution yellow.
-6. **Steps 6 and 7 (tasks 18-27)** only say "repeat all steps above". The tasks repeat the step 3-5 sequence with tube #2 (4 drops, 5 s stir, record), assuming the same drop count. The expected color for each is not stated in the document.
+6. **Steps 6 and 7 (tasks 18-27)** only say "repeat all steps above". The tasks repeat the step 3-5 sequence with tube #2 (4 drops, 5 s stir), assuming the same drop count. The expected color for each is not stated in the document.
 7. **Waste (tasks 28-30):** the document has only the waste reminder, "metal ion waste ... disposed of in the fume hood" and "test tubes are thrown out in glass waste". Emptying the tubes and putting them in glass waste are derived from those lines; the document gives no explicit actions.
 8. **Reagent trays (task 9):** the document says the trays are sorted by acid/base but does not say which tray holds potassium chromate.
 9. **pH / litmus paper:** it is a learning objective but no step uses it.
