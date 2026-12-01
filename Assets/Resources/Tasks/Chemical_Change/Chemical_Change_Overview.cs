@@ -33,6 +33,31 @@ public class Chemical_Change_Overview : MonoBehaviour
     [SerializeField] float vrPanelDistance = 1.2f;
     static readonly HashSet<int> infoSteps = new HashSet<int> { 0, 1, 2, 4, 27, 30, 31 };
 
+    // Two-choice quiz steps (0-based indices into text[]). The step shows in the same large panel,
+    // with two answer buttons in place of Next. A wrong pick shows the "try again" message; the right
+    // pick shows the correct message and reveals Next. Add an entry here to make any task a quiz.
+    // NOTE: the module document leaves these answers undecided (docs/chemmodule_tasks.md, open item 4);
+    // the answers below are placeholders to confirm.
+    class Quiz
+    {
+        public string[] options;
+        public int correct;
+        public string rightMsg, wrongMsg;
+    }
+    static readonly Dictionary<int, Quiz> quizSteps = new Dictionary<int, Quiz>
+    {
+        { 15, PhysChem(1, "Correct! Hydroxide ions react with H+ ions, so a new substance forms: a chemical change.") },
+        { 20, PhysChem(1, "Correct! The yellow chromate becomes orange dichromate, a new substance: a chemical change.") },
+        { 25, PhysChem(1, "Correct! Hydroxide ions react with H+ ions, so a new substance forms: a chemical change.") },
+    };
+    static Quiz PhysChem(int correct, string rightMsg) => new Quiz
+    {
+        options = new[] { "Physical change", "Chemical change" },
+        correct = correct,
+        rightMsg = rightMsg,
+        wrongMsg = "Not quite. Think about whether a new substance was created, then try again.",
+    };
+
     const float PanelW = 1600f, PanelH = 900f; // 16:9 in canvas units
 
     Transform popup;            // the corner popup quad, hidden while the info panel shows
@@ -49,6 +74,12 @@ public class Chemical_Change_Overview : MonoBehaviour
     public static bool InfoModeActive { get; private set; }
     TextMeshProUGUI panelText;
     RectTransform advanceRect;
+    RectTransform bodyRect;
+    RectTransform[] optionRects = new RectTransform[2];
+    TextMeshProUGUI[] optionLabels = new TextMeshProUGUI[2];
+    TextMeshProUGUI feedbackText;
+    Quiz quiz;                  // non-null while a quiz step is showing
+    bool quizSolved;
     ToggleTextSimple toggle;
     Camera cam;
     FirstPersonMovement firstPerson;
@@ -90,7 +121,7 @@ public class Chemical_Change_Overview : MonoBehaviour
         GameEventsManager.instance.miscEvents.onTextPopUp -= FlashPanel;
         InfoModeActive = false;
     }
-    bool IsInfoStep(int step) => infoSteps.Contains(step);
+    bool IsInfoStep(int step) => infoSteps.Contains(step) || quizSteps.ContainsKey(step);
 
     void CapturePose()
     {
@@ -148,6 +179,7 @@ public class Chemical_Change_Overview : MonoBehaviour
         textGo.layer = layer;
         textGo.transform.SetParent(bg.transform, false);
         var tr = textGo.GetComponent<RectTransform>();
+        bodyRect = tr;
         tr.anchorMin = Vector2.zero; tr.anchorMax = Vector2.one;
         tr.offsetMin = new Vector2(90f * k, 190f * k);
         tr.offsetMax = new Vector2(-90f * k, -70f * k);
@@ -183,7 +215,94 @@ public class Chemical_Change_Overview : MonoBehaviour
         tmp.color = Color.white;
         tmp.raycastTarget = false;
 
+        // Quiz: feedback line and two answer buttons (hidden unless a quiz step is showing).
+        var fb = new GameObject("Feedback", typeof(RectTransform), typeof(TextMeshProUGUI));
+        fb.layer = layer;
+        fb.transform.SetParent(bg.transform, false);
+        var fr = fb.GetComponent<RectTransform>();
+        fr.anchorMin = new Vector2(0f, 0f); fr.anchorMax = new Vector2(1f, 0f);
+        fr.pivot = new Vector2(0.5f, 0f);
+        fr.offsetMin = new Vector2(90f * k, 170f * k);
+        fr.offsetMax = new Vector2(-90f * k, 250f * k);
+        feedbackText = fb.GetComponent<TextMeshProUGUI>();
+        feedbackText.font = ccText.font;
+        feedbackText.alignment = TextAlignmentOptions.Center;
+        feedbackText.enableAutoSizing = true;
+        feedbackText.fontSizeMin = 20f * k;
+        feedbackText.fontSizeMax = 36f * k;
+        feedbackText.raycastTarget = false;
+        fb.SetActive(false);
+
+        for (int i = 0; i < 2; i++)
+        {
+            var ob = new GameObject("Option " + (i + 1), typeof(RectTransform), typeof(Image));
+            ob.layer = layer;
+            ob.transform.SetParent(bg.transform, false);
+            var orr = ob.GetComponent<RectTransform>();
+            orr.anchorMin = orr.anchorMax = orr.pivot = new Vector2(0.5f, 0f);
+            orr.sizeDelta = new Vector2(560f * k, 100f * k);
+            orr.anchoredPosition = new Vector2((i == 0 ? -310f : 310f) * k, 50f * k);
+            ob.GetComponent<Image>().color = new Color(0.15f, 0.35f, 0.6f, 1f);
+            optionRects[i] = orr;
+
+            var ol = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
+            ol.layer = layer;
+            ol.transform.SetParent(ob.transform, false);
+            var olr = ol.GetComponent<RectTransform>();
+            olr.anchorMin = Vector2.zero; olr.anchorMax = Vector2.one;
+            olr.offsetMin = new Vector2(20f * k, 0f); olr.offsetMax = new Vector2(-20f * k, 0f);
+            var ot = ol.GetComponent<TextMeshProUGUI>();
+            ot.font = ccText.font;
+            ot.alignment = TextAlignmentOptions.Center;
+            ot.enableAutoSizing = true;
+            ot.fontSizeMin = 20f * k;
+            ot.fontSizeMax = 40f * k;
+            ot.color = Color.white;
+            ot.raycastTarget = false;
+            optionLabels[i] = ot;
+            ob.SetActive(false);
+        }
+
         panelRoot.SetActive(false);
+    }
+
+    // Shows or hides the quiz controls for the current step.
+    void SetupQuizUI()
+    {
+        quizSteps.TryGetValue(curStep, out quiz);
+        quizSolved = false;
+        if (panelRoot == null) return;
+        bool isQuiz = infoMode && quiz != null;
+        if (!isQuiz) quiz = null;
+        for (int i = 0; i < 2; i++)
+        {
+            optionRects[i].gameObject.SetActive(isQuiz);
+            if (isQuiz) optionLabels[i].text = quiz.options[i];
+        }
+        feedbackText.gameObject.SetActive(false);
+        advanceRect.gameObject.SetActive(!isQuiz);
+        // Leave room for the feedback line above the answer buttons.
+        float k = ((RectTransform)bodyRect.parent).sizeDelta.x / PanelW;
+        bodyRect.offsetMin = new Vector2(90f * k, (isQuiz ? 270f : 190f) * k);
+    }
+
+    void OnQuizAnswer(int picked)
+    {
+        if (quiz == null || quizSolved) return;
+        feedbackText.gameObject.SetActive(true);
+        if (picked == quiz.correct)
+        {
+            quizSolved = true;
+            feedbackText.text = quiz.rightMsg;
+            feedbackText.color = new Color(0.45f, 0.9f, 0.5f);
+            for (int i = 0; i < 2; i++) optionRects[i].gameObject.SetActive(false);
+            advanceRect.gameObject.SetActive(true);
+        }
+        else
+        {
+            feedbackText.text = quiz.wrongMsg;
+            feedbackText.color = new Color(1f, 0.6f, 0.4f);
+        }
     }
 
     // Title line larger and bold, rest as normal body text.
@@ -202,6 +321,7 @@ public class Chemical_Change_Overview : MonoBehaviour
         InfoModeActive = infoMode;
         popup.localScale = infoMode ? Vector3.zero : cornerLocalScale;
         if (infoMode) SetPanelText(ccText.text);
+        SetupQuizUI();
         RefreshPanelVisibility();
     }
 
@@ -287,16 +407,29 @@ public class Chemical_Change_Overview : MonoBehaviour
     {
         if (!poseCaptured) return;
         RefreshPanelVisibility();
-        // Mouse click on the Advance button (no EventSystem needed).
+        // Mouse clicks on the panel buttons (no EventSystem needed).
         if (!panelShown || advanceRect == null) return;
         var mouse = Mouse.current;
         if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
-        Camera hitCam = useOverlay ? null : (cam != null ? cam : Camera.main);
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(advanceRect, mouse.position.ReadValue(), hitCam, out Vector2 local)
-            && advanceRect.rect.Contains(local))
+        Vector2 pos = mouse.position.ReadValue();
+        if (quiz != null && !quizSolved)
+        {
+            for (int i = 0; i < 2; i++)
+            {
+                if (HitRect(optionRects[i], pos)) { OnQuizAnswer(i); return; }
+            }
+        }
+        else if (HitRect(advanceRect, pos))
         {
             ClickNext();
         }
+    }
+
+    bool HitRect(RectTransform rt, Vector2 screenPos)
+    {
+        Camera hitCam = useOverlay ? null : (cam != null ? cam : Camera.main);
+        return RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, screenPos, hitCam, out Vector2 local)
+            && rt.rect.Contains(local);
     }
 
     public void restart()

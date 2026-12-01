@@ -34,7 +34,7 @@ The old sugar / CrCl3 step scripts and prefabs are still in the folder, unrefere
 | 13, 18, 23 | Get a reagent bottle and its dropper | Grab / release events. |
 | 14, 19, 24 | Add 4 drops to the tube | chemistryEvents.onPipetteDispense counted to 4 drops (auto-stop). |
 | 15, 20, 25 | Stir 5 s, rod back on the counter | Copy Stir_NaOH: miscEvents.OnStirBeaker accumulated to 5 s. |
-| 16, 21, 26 | Physical or chemical question | Copy Ask_Q1 (buttons). Correct answers still undecided. |
+| 16, 21, 26 | Physical or chemical question | Two-choice quiz on the large info panel (`quizSteps` in Chemical_Change_Overview.cs). Correct answers are placeholders (all "Chemical change"), still to confirm. |
 | 17, 22, 27 | Choose the observation and write it in the notebook | Notebook statement picker + Pencil_To_Paper pattern. |
 | 29-30 | Empty both tubes into chemical waste; tubes to glass waste | chemistryEvents.onFluidDispose + GlassDisposal. |
 
