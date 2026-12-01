@@ -22036,6 +22036,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 829734934}
     m_Modifications:
+    - target: {fileID: 3469385338797536546, guid: c6ad99d3c472c3542820e5d1819a2e27, type: 3}
+      propertyPath: m_renderer
+      value: 
+      objectReference: {fileID: 8953212054856033425}
     - target: {fileID: 7290267645061205895, guid: c6ad99d3c472c3542820e5d1819a2e27, type: 3}
       propertyPath: m_Name
       value: Clipboard
@@ -22087,10 +22091,21 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3020575600690473442, guid: c6ad99d3c472c3542820e5d1819a2e27, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 5260473756237558337, guid: c6ad99d3c472c3542820e5d1819a2e27, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
+    - targetCorrespondingSourceObject: {fileID: 6254212266039513770, guid: c6ad99d3c472c3542820e5d1819a2e27, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
     - targetCorrespondingSourceObject: {fileID: 1114837586664506851, guid: c6ad99d3c472c3542820e5d1819a2e27, type: 3}
       insertIndex: -1
       addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: c6ad99d3c472c3542820e5d1819a2e27, type: 3}
+--- !u!23 &8953212054856033425 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 5633811206485397073, guid: c6ad99d3c472c3542820e5d1819a2e27, type: 3}
+  m_PrefabInstance: {fileID: 8953212054856033424}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
