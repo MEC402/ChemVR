@@ -16,15 +16,23 @@ public class ObjectRotationController : MonoBehaviour
     [Header("Rotation Settings")]
     [SerializeField] float rotationSpeed = 100f;
     static bool isFlip = false;
+
+    Transform flippedObject;
+    Quaternion rotationBeforeFlip;
+    /// <summary>How far above the hold point a flipped object is carried (metres).</summary>
+    public float FlipLift { get; private set; }
     #endregion
 
     #region Unity Methods
     private void Update()
     {
         HandleObjectRotation();
-        if (Input.GetKeyDown(KeyCode.T))
+        if (Input.GetKeyDown(KeyCode.T) && objectToRotate != null)
         {
-            if (currentlyTrackedObject != null)
+            // Anything we pour from by tipping gets the same upside-down flip.
+            if (objectToRotate.TryGetComponent(out ChemContainer container) && !container.UsesPourActivator)
+                ToggleFlip(objectToRotate);
+            else if (currentlyTrackedObject != null)
                 TrackedObjectRotation();
             else
                 TRotation();
@@ -53,6 +61,53 @@ public class ObjectRotationController : MonoBehaviour
         else
             currentlyTrackedObject = null;
 
+    }
+
+    /// <summary>
+    /// Turns the held container upside down to pour; the next call puts it back as it was.
+    /// </summary>
+    public void ToggleFlip(Transform held)
+    {
+        if (flippedObject == held)
+        {
+            held.localRotation = rotationBeforeFlip;
+            flippedObject = null;
+            FlipLift = 0f;
+            return;
+        }
+
+        rotationBeforeFlip = held.localRotation;
+        flippedObject = held;
+
+        // The object turns about its own origin, often its base, so lift it to keep its middle in place.
+        float before = CenterHeight(held);
+        held.Rotate(playerCamera.transform.right, 180f, Space.World);
+        FlipLift = before - CenterHeight(held);
+    }
+
+    /// <summary>Turns a flipped object back, so letting go does not drop it upside down.</summary>
+    public bool Unflip(Transform held)
+    {
+        if (held == null || flippedObject != held) return false;
+        ToggleFlip(held);
+        return true;
+    }
+
+    /// <summary>Forgets any flip. Called when the held object changes.</summary>
+    public void ClearFlip()
+    {
+        flippedObject = null;
+        FlipLift = 0f;
+    }
+
+    // Height of the middle of the visible model relative to the object's origin.
+    private static float CenterHeight(Transform obj)
+    {
+        MeshRenderer[] renderers = obj.GetComponentsInChildren<MeshRenderer>();
+        if (renderers.Length == 0) return 0f;
+        Bounds bounds = renderers[0].bounds;
+        foreach (MeshRenderer r in renderers) bounds.Encapsulate(r.bounds);
+        return bounds.center.y - obj.position.y;
     }
 
     public bool TRotation()

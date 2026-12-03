@@ -76,6 +76,32 @@ public class UprightOnLand : MonoBehaviour
         }
     }
 
+    //Objects without an XRGrabInteractable (the reagent bottles) are only picked up by WebGLGrab,
+    //so their grab and release have to come from its events. Subscribed in Start so the manager exists.
+    private void Start()
+    {
+        if (grabInteractable != null || GameEventsManager.instance == null) return;
+        GameEventsManager.instance.webGLEvents.OnObjectGrabbed += OnWebGLGrab;
+        GameEventsManager.instance.webGLEvents.OnObjectReleased += OnWebGLRelease;
+    }
+
+    private void OnDestroy()
+    {
+        if (GameEventsManager.instance == null || GameEventsManager.instance.webGLEvents == null) return;
+        GameEventsManager.instance.webGLEvents.OnObjectGrabbed -= OnWebGLGrab;
+        GameEventsManager.instance.webGLEvents.OnObjectReleased -= OnWebGLRelease;
+    }
+
+    private void OnWebGLGrab(GameObject grabbed)
+    {
+        if (grabbed == gameObject) OnGrab(null);
+    }
+
+    private void OnWebGLRelease(GameObject released)
+    {
+        if (released == gameObject) OnRelease(null);
+    }
+
     private void OnDisable()
     {
         if (grabInteractable != null)
@@ -189,6 +215,7 @@ public class UprightOnLand : MonoBehaviour
         foreach (Collider col in myColliders)
         {
             if (col == null || col.isTrigger || !col.enabled) continue;
+            if (col.attachedRigidbody != myRb) continue; //a child with its own body (a dropper) can be taken away
             bottom = Mathf.Min(bottom, col.bounds.min.y);
         }
         return bottom == float.MaxValue ? transform.position.y : bottom;

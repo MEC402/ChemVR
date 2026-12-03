@@ -90,6 +90,9 @@ public class ChemContainer : MonoBehaviour {
     public float pourRate;
     [Tooltip("The angle (from the world +y-axis) at which to activate pouring")]
     public float pourAngle = 90;
+    [Tooltip("Measure tilt from the pose the object starts in rather than from its local +Y axis. " +
+             "Needed for models authored on their side, which otherwise read as tipped while standing.")]
+    public bool tiltFromStartPose = false;
 
     [Header("POUR TARGETING")]
     [Tooltip("Radius (in metres) of the cast used to find what this container is pouring into.\n" +
@@ -108,6 +111,9 @@ public class ChemContainer : MonoBehaviour {
     [Tooltip("Fraction of pourAngle at which the aim guide appears, so the player can line up " +
              "before fluid starts flowing. Only used when a PourAimGuide is attached.")]
     [Range(0f, 1f)] public float aimGuideTiltFraction = 0.5f;
+    [Tooltip("If any are listed, this container can only pour into these. Aiming at any other container " +
+             "pours nothing. Leave empty to allow pouring into any container.")]
+    public List<ChemContainer> onlyPourInto = new List<ChemContainer>();
 
 
     [Header("DEV OPTIONS")]
@@ -134,6 +140,7 @@ public class ChemContainer : MonoBehaviour {
         defaults.originalVolume = currentVolume;
         defaults.originalPourRate = pourRate;
         defaults.originalPourAngle = pourAngle;
+        uprightAxis = tiltFromStartPose ? transform.InverseTransformDirection(Vector3.up) : Vector3.up;
 
         // Check that pourActivator is assigned if pouringUsesActivator is true
         if (flags.pouringUsesActivator && pourActivator == null) {
@@ -242,7 +249,7 @@ public class ChemContainer : MonoBehaviour {
         } else {
             pourAngle = defaults.originalPourAngle;
         }
-        float tilt = Vector3.Angle(Vector3.up, transform.up);
+        float tilt = Vector3.Angle(Vector3.up, transform.TransformDirection(uprightAxis));
         bool pouringPossible = false;
         if (flags.pouringUsesActivator) {
             if (pourActivator.IsActivated()) {
@@ -349,6 +356,7 @@ public class ChemContainer : MonoBehaviour {
     private static readonly RaycastHit[] pourCastHits = new RaycastHit[16];
 
     private PourAimGuide aimGuide;
+    private Vector3 uprightAxis = Vector3.up;
     private PourTargetHighlight litTarget;
 
     private XRBaseInteractable grabInteractable;
@@ -405,6 +413,13 @@ public class ChemContainer : MonoBehaviour {
                 hit = candidate;
                 recipient = candidateContainer;
             }
+        }
+
+        // Checked after picking the nearest container, not while picking, so that aiming at a
+        // disallowed one never redirects the pour into an allowed neighbour.
+        if (recipient != null && onlyPourInto.Count > 0 && !onlyPourInto.Contains(recipient)) {
+            hit = default;
+            recipient = null;
         }
 
         return recipient != null;
@@ -506,6 +521,9 @@ public class ChemContainer : MonoBehaviour {
     }
     public void EmptyChem() => chemFluid.SetToEmpty();
     public void SetChem(ChemFluid setChem) => chemFluid.AssignNewChemFluid(setChem);
+
+    /// <summary>True when pouring is switched by a valve or button rather than by tipping.</summary>
+    public bool UsesPourActivator => flags.pouringUsesActivator;
 
     public float GetPourAngle()
     {

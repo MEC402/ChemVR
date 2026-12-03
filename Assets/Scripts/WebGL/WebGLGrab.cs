@@ -173,6 +173,9 @@ public class WebGLGrab : MonoBehaviour
             webGLInput.MoveEnable();
         }
 
+        if (objectRotationController.Unflip(heldObject))
+            MoveObjectToHoldPoint();
+
         // Enable physics back on the held object
         if (heldObject.TryGetComponent<Rigidbody>(out var rb))
             rb.isKinematic = false;
@@ -192,6 +195,7 @@ public class WebGLGrab : MonoBehaviour
 
         objectRotationController.objectToRotate = null;
         objectRotationController.currentlyTrackedObject = null;
+        objectRotationController.ClearFlip();
 
         // Update the icon
         playerIcon.sprite = defaultIcon;
@@ -210,6 +214,7 @@ public class WebGLGrab : MonoBehaviour
         // Compound objects (collider on a child, Rigidbody on the root) must be grabbed as a whole.
         heldObject = hit.collider.attachedRigidbody != null ? hit.collider.attachedRigidbody.transform : hit.collider.transform;
         isHoldingObject = true;
+        objectRotationController.ClearFlip();
         objectRotationController.ReceiveHeldObject(heldObject); // returning the transform to ORC to find the name and perform rotations from there. Does this line need to go below the parent info for that stuff to run?
 
         if (heldObject.TryGetComponent<Rigidbody>(out var rb))
@@ -291,7 +296,7 @@ public class WebGLGrab : MonoBehaviour
     {
         if (!heldObject) return;
 
-        heldObject.position = holdPoint.position;
+        heldObject.position = holdPoint.position + Vector3.up * objectRotationController.FlipLift;
     }
 
     public void ForceReleaseObject()
