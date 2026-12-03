@@ -30,7 +30,7 @@ public class ObjectRotationController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.T) && objectToRotate != null)
         {
             // Anything we pour from by tipping gets the same upside-down flip.
-            if (objectToRotate.TryGetComponent(out ChemContainer container) && !container.UsesPourActivator)
+            if (objectToRotate.TryGetComponent(out ChemContainer container) && container.PoursByTipping)
                 ToggleFlip(objectToRotate);
             else if (currentlyTrackedObject != null)
                 TrackedObjectRotation();

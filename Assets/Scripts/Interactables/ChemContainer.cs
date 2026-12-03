@@ -522,8 +522,11 @@ public class ChemContainer : MonoBehaviour {
     public void EmptyChem() => chemFluid.SetToEmpty();
     public void SetChem(ChemFluid setChem) => chemFluid.AssignNewChemFluid(setChem);
 
-    /// <summary>True when pouring is switched by a valve or button rather than by tipping.</summary>
-    public bool UsesPourActivator => flags.pouringUsesActivator;
+    /// <summary>
+    /// True when tipping is what starts the pour. False for valve or button pouring, and for squeeze
+    /// bottles (negative pourAngle, e.g. DI water), which pour at any tilt.
+    /// </summary>
+    public bool PoursByTipping => !flags.pouringUsesActivator && pourAngle > 0;
 
     public float GetPourAngle()
     {

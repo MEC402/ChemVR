@@ -72,6 +72,9 @@ public class Chemical_Change_Overview : MonoBehaviour
     static readonly Color PanelFlashColor = new Color(0.25f, 0.45f, 0.65f, 0.96f);
     // True while the large centered panel (not the corner popup) is the active display.
     public static bool InfoModeActive { get; private set; }
+    // True while the large panel is on screen with the cursor freed. Clicks then belong to the
+    // panel's buttons and must not also grab or press things in the lab behind it.
+    public static bool PanelOpen { get; private set; }
     TextMeshProUGUI panelText;
     RectTransform advanceRect;
     RectTransform bodyRect;
@@ -333,6 +336,7 @@ public class Chemical_Change_Overview : MonoBehaviour
         if (show != panelShown)
         {
             panelShown = show;
+            PanelOpen = show;
             SetCursorFree(show);
         }
     }
@@ -363,7 +367,7 @@ public class Chemical_Change_Overview : MonoBehaviour
         InfoModeActive = false;
         if (poseCaptured && popup != null) popup.localScale = cornerLocalScale;
         if (panelRoot != null) panelRoot.SetActive(false);
-        if (panelShown) { panelShown = false; SetCursorFree(false); }
+        if (panelShown) { panelShown = false; PanelOpen = false; SetCursorFree(false); }
     }
 
     // The corner highlight flashes at the corner popup, which is hidden in info mode,

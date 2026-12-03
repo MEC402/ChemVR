@@ -68,6 +68,9 @@ public class WebGLGrab : MonoBehaviour
     /// </summary>
     private void HandleInteractPressed()
     {
+        // A click on the info or quiz panel must not pass through to the scene behind it.
+        if (Chemical_Change_Overview.PanelOpen) return;
+
         if (isHoldingObject)
             AttemptRelease();
         else
