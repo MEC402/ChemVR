@@ -31,6 +31,8 @@ public class UprightOnLandInstaller : MonoBehaviour
             if (exclude.Contains(target)) continue;
             if (excludeTags.Contains(target.tag)) continue;
             if ((excludeLayers.value & (1 << target.layer)) != 0) continue;
+            // Droppers are left to lie wherever they land.
+            if (target.name.StartsWith("Dropper", System.StringComparison.OrdinalIgnoreCase)) continue;
             if (target.GetComponent<UprightOnLand>() != null) continue;
             if (target.GetComponent<Rigidbody>() == null) continue;
 

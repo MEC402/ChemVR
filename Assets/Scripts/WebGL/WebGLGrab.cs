@@ -300,6 +300,11 @@ public class WebGLGrab : MonoBehaviour
         if (!heldObject) return;
 
         heldObject.position = holdPoint.position + Vector3.up * objectRotationController.FlipLift;
+
+        // A held stir rod is carried upright (its long axis, local Z, pointing at the ceiling) so it can be dipped into
+        // a beaker. Left alone while the player is rotating the object by hand.
+        if (!webGLInput.isRotating && heldObject.TryGetComponent<StirWithStirRod>(out _))
+            heldObject.rotation = Quaternion.FromToRotation(heldObject.forward, Vector3.up) * heldObject.rotation;
     }
 
     public void ForceReleaseObject()
