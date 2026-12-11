@@ -85,6 +85,12 @@ public class ActiveItemsCanvas : MonoBehaviour
     /// <summary>
     /// Updates the UI to show the items the player is wearing.
     /// </summary>
+    public void SetWearingGloves(bool value)
+    {
+        isWearingGloves = value;
+        UpdateItemUI();
+    }
+
     public void UpdateItemUI()
     {
         // gogglesText.SetActive(WearGoggles.IsWearing());

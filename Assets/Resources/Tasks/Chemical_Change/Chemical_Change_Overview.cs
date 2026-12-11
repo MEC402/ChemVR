@@ -516,6 +516,16 @@ public class Chemical_Change_Overview : MonoBehaviour
                     /*29*/"This concludes the Physical and Chemical Changes module. Thank you for your time.\n\n(Y) Hides Popup\n(Hamburger Button) Opens Menu"
             };
 
+    /// <summary>Shows the text and panel for a given step (used when going back a step).</summary>
+    public void GoToStep(int step)
+    {
+        curStep = Mathf.Clamp(step, 0, CurrentText.Length - 1);
+        ccText.text = CurrentText[curStep];
+        if (toggle != null) toggle.ShowText();
+        UpdateMode();
+        FlashPanel();
+    }
+
     void AdvanceCheTask(string context)
     {
         if (context.Contains("Chemical_Change_Task"))

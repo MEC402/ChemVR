@@ -143,6 +143,19 @@ public class TaskManager : MonoBehaviour
         }
     }
 
+    /// <summary>Drops the active step and starts the step at <paramref name="stepIndex"/> again.</summary>
+    public void RewindTo(string id, int stepIndex)
+    {
+        Task task = GetTaskById(id);
+        foreach (TaskStep step in GetComponentsInChildren<TaskStep>())
+        {
+            step.Cancel();
+        }
+        task.SetStep(stepIndex);
+        ChangeTaskState(id, task.IsCurrentStepLast() && task.info.canFinishOnFinalStep ? TaskState.CAN_FINISH : TaskState.IN_PROGRESS);
+        task.InstantiateCurrentTaskStep(this.transform);
+    }
+
     private void AbandonTask(string id)
     {
         Task task = GetTaskById(id);

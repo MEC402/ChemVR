@@ -55,6 +55,27 @@ public class PipetteFunctions : MonoBehaviour
     private enum HandType { None, Left, Right }
     private HandType currentHand = HandType.None;
 
+    /// <summary>Returns an action that puts the pipette's contents back to what they are now.</summary>
+    public Action CaptureContents()
+    {
+        bool loaded = canDispense;
+        int steps = stepsHeld;
+        Chem[] chems = currentFluids == null ? null : Array.ConvertAll(currentFluids.GetChemArray(), c => new Chem(c.type, c.volume));
+        bool shown = internalFluid != null && internalFluid.gameObject.activeSelf;
+        float fill = internalFluid != null ? internalFluid.fill : 0f;
+        Color color = internalFluid != null ? internalFluid.color : default;
+        return () =>
+        {
+            canDispense = loaded;
+            stepsHeld = steps;
+            if (chems != null) currentFluids.AssignNewChemFluid(new ChemFluid(chems));
+            if (internalFluid == null) return;
+            internalFluid.gameObject.SetActive(shown);
+            internalFluid.fill = fill;
+            internalFluid.color = color;
+        };
+    }
+
     //Adding and removing task reset event listener.
     private void OnEnable()
     {

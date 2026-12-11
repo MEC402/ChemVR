@@ -68,6 +68,8 @@ public class WearGoggles : MonoBehaviour
         itemToWear.SetActive(false);
     }
 
+    static public void SetWearing(bool value) => wearing = value;
+
     static public bool IsWearing()
     {
         return wearing;

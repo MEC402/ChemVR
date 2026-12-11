@@ -78,6 +78,16 @@ public class Task
     {
         return currentTaskStepIndex;
     }
+    public void SetStep(int stepIndex)
+    {
+        currentTaskStepIndex = Mathf.Clamp(stepIndex, 0, info.taskStepPrefabs.Length - 1);
+        // forget anything this step, and those after it, had saved
+        for (int i = currentTaskStepIndex; i < taskStepStates.Length; i++)
+        {
+            taskStepStates[i] = new TaskStepState();
+        }
+    }
+
     public void MoveToNextStep()
     {
         currentTaskStepIndex++;

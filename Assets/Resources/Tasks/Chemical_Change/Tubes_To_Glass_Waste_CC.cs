@@ -2,12 +2,12 @@ using UnityEngine;
 
 /// <summary>
 /// Module 3 cleanup step (task 30): finishes once every tube in <see cref="tubeNames"/> has been dropped into the
-/// glass-waste can by the sink (the space enclosed by the can's "TrashColliders" walls) and is no longer held.
+/// glass-waste box by the sink (the space enclosed by the box's "GlassWasteColliders" walls) and is no longer held.
 /// </summary>
 public class Tubes_To_Glass_Waste_CC : TaskStep
 {
     [SerializeField] string[] tubeNames = { "Tube 1", "Tube 2" };
-    [SerializeField] string binColliderRoot = "TrashColliders";
+    [SerializeField] string binColliderRoot = "GlassWasteColliders";
     [SerializeField] float settleSeconds = 0.5f;
 
     Transform bin;
@@ -54,7 +54,7 @@ public class Tubes_To_Glass_Waste_CC : TaskStep
         }
         if (bin == null) return;
 
-        // The space enclosed by the can's wall/floor colliders.
+        // The space enclosed by the box's wall/floor colliders.
         var cols = bin.GetComponentsInChildren<Collider>();
         if (cols.Length == 0) return;
         Bounds inner = cols[0].bounds;

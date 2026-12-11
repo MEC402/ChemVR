@@ -51,6 +51,15 @@ public abstract class TaskStep : MonoBehaviour
         FinishTaskStep();
     }
 
+    /// <summary>Removes this step without advancing the task (used when going back a step).</summary>
+    public void Cancel()
+    {
+        isFinished = true;
+        GameEventsManager.instance.inputEvents.onWebGLSkipTask -= WebGLSkip;
+        gameObject.SetActive(false); // runs OnDisable now and stops any delayed finish
+        Destroy(gameObject);
+    }
+
     protected void FinishTaskStep()
     {
         if (!isFinished)
